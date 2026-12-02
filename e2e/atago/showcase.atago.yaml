@@ -74,7 +74,7 @@ scenarios:
     steps:
       - &readme
         fixture:
-          file: README.md
+          path: README.md
           content: |
             # Hello
 
@@ -84,7 +84,7 @@ scenarios:
 
             Thanks for reading.
       - fixture:
-          file: showcase.yml
+          path: showcase.yml
           content: |
             owner: me
             sections:
@@ -155,10 +155,10 @@ scenarios:
     steps:
       - *readme
       - fixture:
-          file: .github/showcase/light/logo.svg
+          path: .github/showcase/light/logo.svg
           content: "<svg/>"
       - fixture:
-          file: showcase.yml
+          path: showcase.yml
           content: |
             owner: me
             sections:
@@ -181,7 +181,7 @@ scenarios:
       - assert:
           file:
             path: .github/showcase/light/logo.svg
-            equals: "<svg/>"
+            equals_bytes: "<svg/>"
 
   - name: the star history graph draws explicitly selected repositories and their total
     mock_servers:
@@ -190,7 +190,7 @@ scenarios:
     steps:
       - *readme
       - fixture:
-          file: showcase.yml
+          path: showcase.yml
           content: |
             owner: me
             starHistory:
@@ -229,7 +229,7 @@ scenarios:
     steps:
       - *readme
       - fixture:
-          file: showcase.yml
+          path: showcase.yml
           content: |
             owner: me
             sections:
@@ -288,7 +288,7 @@ scenarios:
     steps:
       - *readme
       - fixture:
-          file: showcase.yml
+          path: showcase.yml
           content: |
             owner: me
             starHistory:
@@ -312,7 +312,7 @@ scenarios:
     steps:
       - *readme
       - fixture:
-          file: showcase.yml
+          path: showcase.yml
           content: |
             owner: me
             sections:
@@ -334,10 +334,10 @@ scenarios:
     env: *env
     steps:
       - fixture:
-          file: README.md
+          path: README.md
           content: "# Hello\n"
       - fixture:
-          file: showcase.yml
+          path: showcase.yml
           content: |
             owner: me
             sections:
@@ -419,7 +419,7 @@ scenarios:
     steps:
       - *readme
       - fixture:
-          file: showcase.yml
+          path: showcase.yml
           content: |
             owner: me
             downloads:
