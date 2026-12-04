@@ -316,6 +316,16 @@ go install github.com/nao1215/action-readme-showcase@latest
 GITHUB_TOKEN=$(gh auth token) action-readme-showcase -config .github/readme-showcase.yml
 ```
 
+On Windows, [Scoop](https://scoop.sh/) installs the same binary as `readme-showcase`:
+
+```shell
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+```shell
+scoop install readme-showcase
+```
+
 On GitHub Enterprise Server, the `GITHUB_API_URL` and `GITHUB_GRAPHQL_URL` variables that Actions sets point it at the server's API.
 
 ## Development
