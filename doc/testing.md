@@ -36,17 +36,19 @@ The `Property` workflow draws 20,000 inputs per test every night. A failure writ
 
 ## Mutation testing
 
-[gremlins](https://github.com/go-gremlins/gremlins) v0.6.0 changes one comparison or arithmetic operator at a time and runs the tests; a mutant no test notices is a line the tests execute without checking. The `Mutation` workflow mutates the lines a pull request changes, and the whole package once a week.
+[gomagi](https://github.com/nao1215/gomagi) changes one comparison, arithmetic operator or loop control at a time and runs the tests that cover it; a mutant no test notices is a line the tests execute without checking. The `Mutation` workflow mutates the whole package on every pull request and once a week.
 
 ```sh
-gremlins unleash --workers 2 --timeout-coefficient 30 .
+gomagi run --workers 4 ./...
 ```
 
-Measured on 2026-11-19 with a 4 GiB memory cap per process:
+Measured on 2026-12-01 with gomagi v0.1.0 (3 minutes on a 32-CPU machine): 348 killed, 68 lived, 7 not covered, 12 timed out, a mutation score of 83.65%.
+
+Before gomagi, gremlins v0.6.0 measured the effect of the golden files on 2026-11-19:
 
 | Tests | Killed | Lived | Not covered | Timed out | Efficacy |
 |---|---|---|---|---|---|
 | Before the golden files | 250 | 121 | 15 | 1 | 67.39% |
-| With the golden files (now) | 320 | 51 | 15 | 1 | 86.25% |
+| With the golden files | 320 | 51 | 15 | 1 | 86.25% |
 
-Most of the survivors before were coordinates in `card.go` and `stargraph.go` that no test compared; the golden files compare every one of them. A pull request should not lower the efficacy below the last row.
+Most of the survivors before were coordinates in `card.go` and `stargraph.go` that no test compared; the golden files compare every one of them. gomagi tries more mutants than gremlins did, so its score is not comparable with this table. A pull request should not lower the gomagi score.
